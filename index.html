@@ -556,7 +556,7 @@ footer{padding-bottom:120px}.aviso{bottom:96px}
 <div class="qr"><div><h3>Actualización de seguridad portuaria</h3><p>Renovación del carnet rojo, 35 horas.</p></div><div data-q="2"></div></div>
 </div>
 <h3>En qué va el proceso</h3>
-<ol class="pasos"><li><b>Paso 1</b> Registro ante la Autoridad Marítima (Directemar), programa visado y facilitadores autorizados; plazo estimado de 6 a 9 meses.</li><li><b>Paso 2</b> Convenio de formación con el CFT Lota-Arauco.</li><li><b>Paso 3</b> Apertura cuando haya al menos 10 preinscritos.</li></ol>
+<ol class="pasos"><li><b>Paso 1</b> Registro ante la Autoridad Marítima (Directemar), programa visado y facilitadores autorizados; plazo estimado de 3 a 6 meses.</li><li><b>Paso 2</b> Convenio de formación con el CFT Lota-Arauco.</li><li><b>Paso 3</b> Apertura cuando haya al menos 12 preinscritos.</li></ol>
 <button class="btn" id="preB">Pre-inscribirme</button>
 </div></div></section>
 </div>
@@ -670,7 +670,7 @@ footer{padding-bottom:120px}.aviso{bottom:96px}
 <p class="note">Vista interna con datos de ejemplo. Aquí se ven las ventas de la página, las encuestas y el avance de cada pre-inscripción.</p>
 <div class="dblock" id="p-kpi"><h3>Indicadores del mes</h3><div class="tablero" id="pk"></div></div>
 <div class="dgrid">
-<div class="card" id="p-quorum"><h3>Quórum de cursos marítimo-portuarios</h3><p class="soft small">Se abre cada curso al completar 10 inscritos (mínimo de ejemplo).</p><div class="gq"><div><span>Seguridad en faenas portuarias (básico)</span><div data-q="0"></div></div><div><span>Carga y descarga portuaria</span><div data-q="1"></div></div><div><span>Actualización de seguridad portuaria</span><div data-q="2"></div></div></div><div id="qPanel"></div></div>
+<div class="card" id="p-quorum"><h3>Quórum de cursos marítimo-portuarios</h3><p class="soft small">Se abre cada curso al completar 12 inscritos (mínimo que cubre el pago del relator).</p><div class="gq"><div><span>Seguridad en faenas portuarias (básico)</span><div data-q="0"></div></div><div><span>Carga y descarga portuaria</span><div data-q="1"></div></div><div><span>Actualización de seguridad portuaria</span><div data-q="2"></div></div></div><div id="qPanel"></div></div>
 <div class="card" id="p-interes"><h3>Cursos que más piden</h3><p class="soft small" id="pIntN"></p><div id="pInt"></div></div>
 <div class="card ancho" id="p-calidad"><h3>Calidad NCh 2728</h3><div class="sc"><table class="tb"><tr><th>Encuesta</th><th>Promedio</th><th>Respuestas</th></tr><tr><td>Satisfacción de la empresa cliente</td><td>4,3 de 5</td><td>12</td></tr><tr><td>Satisfacción del participante</td><td>4,5 de 5</td><td>96</td></tr><tr><td>Acciones correctivas abiertas</td><td colspan="2">2 (por notas bajas)</td></tr></table></div></div>
 </div></div></div></div>
@@ -736,7 +736,7 @@ const low=s.q.some((q,i)=>(q.t==='r'&&ans[i]<=2)||(q.t==='nps'&&ans[i]<=6));m.cl
 const sg=group($('#sugOpts'),['Curso marítimo-portuario','CCTV','Reentrenamiento de curso OS-10','Vehículos automáticos'],true);
 $('#sugB').onclick=()=>{const m=$('#sugM'),n=[...sg.children].filter(b=>b.getAttribute('aria-pressed')==='true').length;if(!n&&!$('#sugO').value.trim()){m.className='msg bad';m.textContent='Marca un curso o escribe tu sugerencia.';sg.children[0].focus();return}m.className='msg ok';m.textContent='Gracias. Tu sugerencia llegó al equipo comercial (demostración).'};
 /* Quórum y panel */
-const Q=[{n:'Seguridad en faenas portuarias (básico)',c:7,m:10},{n:'Carga y descarga portuaria',c:4,m:10},{n:'Actualización de seguridad portuaria',c:3,m:10}];
+const Q=[{n:'Seguridad en faenas portuarias (básico)',c:7,m:12},{n:'Carga y descarga portuaria',c:4,m:12},{n:'Actualización de seguridad portuaria',c:3,m:12}];
 const qH=i=>{const{n,c,m}=Q[i],pc=Math.round(c/m*100);return `<div class="q"><div class="bp" role="progressbar" aria-label="Avance del quórum: ${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div><b>${c} de ${m} inscritos</b></div>`};
 const qP=()=>`<div class="sc"><table class="tb"><tr><th>Curso</th><th>Inscritos</th><th>Para abrir</th></tr>${Q.map(({n,c,m})=>`<tr><td>${n}</td><td><b>${c}/${m}</b></td><td>${c>=m?'Cupo completo':'Faltan '+(m-c)}</td></tr>`).join('')}</table></div>`;
 function refreshQ(){$$('[data-q]').forEach(e=>e.innerHTML=qH(+e.dataset.q));$('#qPanel').innerHTML=qP()}
